@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Елементи інтерфейсу</title>
+  <!-- Підключаємо стилі DataTables -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #444;
+    }
+    .description {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
+      background: #f9f9f9;
+      border-left: 4px solid #007bff;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+    .tabContent {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+    button, input[type="text"], select {
+      padding: 8px 12px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #addRowBtn {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Елементи інтерфейсу</h1>
+
+  <!-- 1. Radiobutton -->
+  <div class="card">
+    <h2>1. Radiobutton</h2>
+    <input type="radio" name="color" value="red"> Червоний
+    <input type="radio" name="color" value="green"> Зелений
+    <input type="radio" name="color" value="blue"> Синій
+    <p class="description">Radiobutton — дозволяє обрати лише один варіант із кількох можливих.</p>
+  </div>
+
+  <!-- 2. Checkbox -->
+  <div class="card">
+    <h2>2. Checkbox</h2>
+    <input type="checkbox" id="cb1"> Варіант 1
+    <input type="checkbox" id="cb2"> Варіант 2
+    <input type="checkbox" id="cb3"> Варіант 3
+    <p class="description">Checkbox — дозволяє вибрати кілька варіантів одночасно.</p>
+  </div>
+
+  <!-- 3. Text input -->
+  <div class="card">
+    <h2>3. Text input</h2>
+    <input type="text" id="textInput" placeholder="Введіть текст">
+    <p class="description">Text input — поле для введення довільного тексту.</p>
+  </div>
+
+  <!-- 4. Tabs -->
+  <div class="card">
+    <h2>4. Tabs</h2>
+    <button onclick="openTab('tab1')">Вкладка 1</button>
+    <button onclick="openTab('tab2')">Вкладка 2</button>
+    <div id="tab1" class="tabContent">Це вміст вкладки 1</div>
+    <div id="tab2" class="tabContent" style="display:none;">Це вміст вкладки 2</div>
+    <p class="description">Tabs — дозволяють розділяти контент на вкладки для зручності користувача.</p>
+  </div>
+
+  <!-- 5. Button -->
+  <div class="card">
+    <h2>5. Button</h2>
+    <button id="btnAction">Виконати дію</button>
+    <p class="description">Button — кнопка, яка виконує дію при натисканні.</p>
+  </div>
+
+  <!-- 6. Text label -->
+  <div class="card">
+    <h2>6. Text label</h2>
+    <label id="labelText">Це мітка для відображення результату</label>
+    <p class="description">Text label — текстова мітка, у якій можна показувати інформацію.</p>
+  </div>
+
+  <!-- 7. Link -->
+  <div class="card">
+    <h2>7. Link</h2>
+    <a href="https://google.com" target="_blank">Перейти на Google</a>
+    <p class="description">Link — гіперпосилання для переходу на іншу сторінку або сайт.</p>
+  </div>
+
+  <!-- 8. Tooltip -->
+  <div class="card">
+    <h2>8. Tooltip</h2>
+    <button title="Це підказка">Наведи, щоб побачити tooltip</button>
+    <p class="description">Tooltip — підказка, яка з'являється при наведенні на елемент.</p>
+  </div>
+
+  <!-- 9. Dropdown list -->
+  <div class="card">
+    <h2>9. Dropdown list</h2>
+    <select id="dropdown">
+      <option>Варіант A</option>
+      <option>Варіант B</option>
+      <option>Варіант C</option>
+    </select>
+    <p class="description">Dropdown list — список, де можна обрати один із варіантів.</p>
+  </div>
+
+  <!-- 10. Data grid -->
+  <div class="card">
+    <h2>10. Data grid (розширена таблиця)</h2>
+    <table id="userTable" class="display" style="width:100%">
+      <thead>
+        <tr><th>Ім'я</th><th>Вік</th><th>Дія</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Андрій</td><td>20</td><td><button class="editBtn">Редагувати</button> <button class="deleteBtn">Видалити</button></td></tr>
+        <tr><td>Олена</td><td>22</td><td><button class="editBtn">Редагувати</button> <button class="deleteBtn">Видалити</button></td></tr>
+        <tr><td>Максим</td><td>19</td><td><button class="editBtn">Редагувати</button> <button class="deleteBtn">Видалити</button></td></tr>
+      </tbody>
+    </table>
+    <p class="description">Data grid — таблиця для відображення даних у структурованому вигляді.</p>
+    <button id="addRowBtn">➕ Додати рядок</button>
+  </div>
+
+  <!-- Підключаємо jQuery і DataTables -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+  <script>
+    // Логіка для вкладок
+    function openTab(tabId) {
+      document.querySelectorAll('.tabContent').forEach(tab => tab.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+    }
+
+    // Логіка для кнопки
+    document.getElementById("btnAction").addEventListener("click", function() {
+      const text = document.getElementById("textInput").value;
+      const radio = document.querySelector("input[name='color']:checked");
+      const radioValue = radio ? radio.value : "Не обрано";
+
+      const checkboxes = document.querySelectorAll("input[type='checkbox']:checked");
+      let checkedValues = [];
+      checkboxes.forEach(cb => checkedValues.push(cb.nextSibling.textContent.trim()));
+      const checkboxText = checkedValues.length ? checkedValues.join(", ") : "Не обрано";
+
+      const dropdown = document.getElementById("dropdown").value;
+
+      document.getElementById("labelText").textContent =
+        `Ви ввели: "${text}", колір: ${radioValue}, чекбокси: ${checkboxText}, вибір з dropdown: ${dropdown}`;
+    });
+
+    // Ініціалізація DataTable
+    let table = new DataTable('#userTable', {
+      paging: true,
+      searching: true,
+      ordering: true
+    });
+
+    // Додавання нового рядка
+    document.getElementById("addRowBtn").addEventListener("click", function() {
+      let name = prompt("Введіть ім'я:");
+      let age = prompt("Введіть вік:");
+      if (name && age) {
+        table.row.add([name, age, '<button class="editBtn">Редагувати</button> <button class="deleteBtn">Видалити</button>']).draw();
+      }
+    });
+
+    // Редагування рядків
+    $('#userTable').on('click', '.editBtn', function () {
+      let row = $(this).closest('tr');
+      let data = table.row(row).data();
+      let newName = prompt("Нове ім'я:", data[0]);
+      let newAge = prompt("Новий вік:", data[1]);
+      if (newName && newAge) {
+        data[0] = newName;
+        data[1] = newAge;
+        table.row(row).data(data).draw();
+      }
+    });
+
+    // Видалення рядків
+    $('#userTable').on('click', '.deleteBtn', function () {
+      let row = $(this).closest('tr');
+      if (confirm("Видалити цей запис?")) {
+        table.row(row).remove().draw();
+      }
+    });
+  </script>
+
+</body>
+</html>
